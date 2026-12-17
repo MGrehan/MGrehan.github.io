@@ -26,6 +26,16 @@
 			</div>
 		</header>
 
+		<!-- Tabs: each button shows the panel with the matching id -->
+		<nav class="tabs" role="tablist" aria-label="Sections">
+			<a href="#research" role="tab" data-tab="research">Research</a>
+			<a href="#outreach" role="tab" data-tab="outreach">Outreach</a>
+			<a href="#personal" role="tab" data-tab="personal">Personal</a>
+		</nav>
+
+		<!-- ===== Research tab ===== -->
+		<div class="panel" id="research" role="tabpanel">
+
 		<!-- About -->
 		<section id="about">
 			<h2>About</h2>
@@ -42,7 +52,7 @@
 		</section>
 
 		<!-- Research -->
-		<section id="research">
+		<section id="research-overview">
 			<h2>Research</h2>
 			<p>
 				Neutron star magnetospheres are among the most extreme plasma environments in the Universe. Pulsars drive relativistic winds that power pulsar wind nebulae, while magnetars produce giant flares and X-ray bursts and are leading candidates for the origin of fast radio bursts (FRBs). All of these are thought to be powered by the rapid conversion of magnetic energy into plasma heating, particle acceleration and radiation, but how that conversion happens remains poorly understood.
@@ -89,12 +99,70 @@
 			</figure>
 		</section>
 
+		</div>
 
+		<!-- ===== Outreach tab ===== -->
+		<div class="panel" id="outreach" role="tabpanel">
+			<section>
+				<h2>Outreach</h2>
+				<!-- Two columns on desktop (text left, photo right); stacked on phones -->
+				<div class="split">
+					<div>
+						<p>
+							I was the first in my family to attend university, and later graduate school, and I grew up in a rural community. I know how distant a career in science can seem from there, so much of my outreach focuses on making that path more visible.<br>
+
+							I recently returned to Anola School, where I attended kindergarten through grade 8, to talk with grade 5–8 students about post-secondary education and the opportunities it opens up. I also explained what an astrophysicist actually does day to day, and how I got here.<br>
+
+							I have volunteered with Let's Talk Science at their Physics Day at the University of Toronto, discussing my research and theoretical astrophysics with high school students. For the past two summers, I have also worked with the Cambridge Centre for International Research to run summer courses for high school students in plasma physics, general relativity and electrodynamics.<br>
+						</p>
+					</div>
+					<figure>
+						<img src="images/outreach-anola.jpg" width="500" height="560" loading="lazy" alt="Michael Grehan presenting about black holes to a middle school class at Anola School">
+						<figcaption>Talking about black holes at Anola School.</figcaption>
+					</figure>
+				</div>
+			</section>
+		</div>
+
+		<!-- ===== Personal tab ===== -->
+		<div class="panel" id="personal" role="tabpanel">
+			<section>
+				<h2>Personal</h2>
+				<p>
+					Blank!
+				</p>
+			</section>
+		</div>
 
 		<footer>
 			<p>&copy; Michael P. Grehan</p>
 		</footer>
 
 	</main>
+	<script>
+		// Show one tab panel at a time. Without JavaScript every panel is simply shown in order.
+		(function () {
+			var tabs = document.querySelectorAll('.tabs a');
+			var panels = document.querySelectorAll('.panel');
+			function show(id) {
+				if (!document.getElementById(id) || !document.getElementById(id).classList.contains('panel')) id = 'research';
+				panels.forEach(function (p) { p.hidden = p.id !== id; });
+				tabs.forEach(function (t) {
+					var on = t.dataset.tab === id;
+					t.classList.toggle('active', on);
+					t.setAttribute('aria-selected', on);
+				});
+			}
+			tabs.forEach(function (t) {
+				t.addEventListener('click', function (e) {
+					e.preventDefault();
+					history.pushState(null, '', '#' + t.dataset.tab);
+					show(t.dataset.tab);
+				});
+			});
+			window.addEventListener('popstate', function () { show(location.hash.slice(1)); });
+			show(location.hash.slice(1));
+		})();
+	</script>
 </body>
 </html>
