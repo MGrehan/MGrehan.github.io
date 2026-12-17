@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Michael P. Grehan</title>
-	<meta name="description" content="Michael P. Grehan, PhD candidate at the University of Toronto / Canadian Institute for Theoretical Astrophysics, working on plasma simulations of neutron star magnetospheres and magnetic reconnection.">
+	<meta name="description" content="Michael P. Grehan, PhD candidate at the University of Toronto / CITA, working on plasma simulations of neutron star magnetospheres and magnetic reconnection.">
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
 			<img class="photo" src="images/profile-480.jpg" width="160" height="160" alt="Photo of Michael P. Grehan">
 			<div>
 				<h1>Michael P. Grehan</h1>
-				<p class="role">PhD Candidate, University of Toronto / Canadian Institute for Theoretical Astrophysics</p>
+				<p class="role">PhD Candidate, University of Toronto / CITA</p>
 				<ul class="links">
 					<li><a href="images/CV.pdf">CV (PDF)</a></li>
 					<li><a href="https://inspirehep.net/authors/1947312">Publications</a></li>
@@ -41,18 +41,40 @@
 		<section id="research">
 			<h2>Research</h2>
 			<p>
-				I use first-principles plasma simulations to study how neutron stars, and magnetars in particular, dissipate their magnetic energy and produce the emission we observe. My work spans two scales: global simulations of neutron star magnetospheres, and local simulations that resolve the physics of magnetic dissipation in detail.
+				Neutron star magnetospheres are among the most extreme plasma environments in the Universe. Pulsars drive relativistic winds that power pulsar wind nebulae, while magnetars produce giant flares and X-ray bursts and are leading candidates for the origin of fast radio bursts (FRBs). All of these are thought to be powered by the rapid conversion of magnetic energy into plasma heating, particle acceleration and radiation, but how that conversion happens remains poorly understood.
 			</p>
 			<p>
-				On the global side, I use the Black Hole Accretion Code (BHAC) to run magnetohydrodynamic (MHD) simulations of neutron star magnetospheres. My most recent paper follows monster shocks, the extreme shocks that can form when fast magnetosonic waves travel outward through a magnetar's magnetosphere.
+				I use first-principles plasma simulations to study how neutron stars, and magnetars in particular, dissipate their magnetic energy and produce the emission we observe. The central difficulty is scale: the magnetosphere is many orders of magnitude larger than the kinetic plasma scales where dissipation happens. Particle-in-cell (PIC) simulations capture that microphysics but only in small regions, while relativistic magnetohydrodynamics (MHD) captures the global dynamics but cannot model kinetic processes directly. I combine the two, using MHD for global models and GPU-accelerated PIC simulations to study the kinetic physics that informs and tests them.
 			</p>
 			<p>
-				On the local side, I study magnetic reconnection in relativistic plasma. I have compared how magnetic fields diffuse and reconnect across many common physical models (ideal MHD, resistive MHD, and force-free electrodynamics). I have also worked on effective-resistivity models that let general relativistic MHD reproduce fast reconnection at a rate of about 0.1.
+				Rather than relying on more computing power alone, I reformulate problems to take advantage of their physics. Examples include subgrid models that bring kinetic effects into MHD, mesh refinement that puts resolution only where it is needed, and moving computational windows that follow a disturbance over enormous distances instead of simulating the entire domain.
 			</p>
-			<p>
-				Alongside these fluid models, I use entity to perfirm GPU-accelerated particle-in-cell simulations of local kinetic instabilities and of global neutron star magnetospheres, to capture the plasma physics that fluid descriptions leave out.
-			</p>
+			<figure>
+				<a href="images/figures/moving-window.webp"><img src="images/figures/moving-window.webp" loading="lazy" alt="A magnetic pulse tracked by a moving computational window at successive times"></a>
+				<figcaption>A moving window follows a magnetic pulse as it travels outward. Each shaded region is the computational domain at one moment; only the region around the pulse is simulated.</figcaption>
+			</figure>
 
+			<h3>Global: monster shocks in neutron star magnetospheres</h3>
+			<p>
+				Simultaneous X-ray bursts and FRBs from the galactic magnetar SGR 1935+2154 have motivated models in which relativistic shocks produce the emission. One promising mechanism is the <em>monster shock</em>: a small-amplitude wave that steepens into an extreme shock as it travels outward through the magnetosphere. I performed the first global MHD simulations of monster shocks in highly magnetized neutron star magnetospheres, reproducing the predicted shock formation and acceleration in a fully nonlinear, multidimensional setting. The simulations also showed for the first time that interacting Alfvén waves can produce monster shocks, and that the structure of the background magnetic field strongly shapes how the shock evolves and dissipates. Targeted mesh refinement concentrated resolution at the shock, keeping the cost low enough for a wide parameter scan.
+			</p>
+			<figure>
+				<a href="images/figures/monster-shocks.webp"><img src="images/figures/monster-shocks.webp" loading="lazy" alt="Lorentz factor of the equatorial monster shock compared with analytic predictions"></a>
+				<figcaption>Lorentz factor of the equatorial monster shock compared with the analytic prediction (dashed), across magnetizations, wavelengths and wave amplitudes.</figcaption>
+			</figure>
+
+			<h3>Local: fast magnetic reconnection</h3>
+			<p>
+				Magnetic reconnection converts magnetic energy into particle acceleration, heating and radiation in many of the Universe's most energetic environments. A long-standing problem for global models is that resistive MHD gives reconnection rates of about 0.01, ten times slower than the rate of about 0.1 seen in collisionless PIC simulations. With collaborators, I developed a subgrid model that closes this gap by building in <em>charge starvation</em>: in thin relativistic current sheets the plasma becomes too sparse to carry the current easily, which raises the effective resistivity. Expressed through local MHD quantities, the model reproduces the fast reconnection rate and current sheet structure seen in PIC simulations, and it carries over to global general relativistic MHD simulations of black hole magnetospheres. I have also compared how magnetic fields diffuse and reconnect across common physical models, from ideal and resistive MHD to force-free electrodynamics.
+			</p>
+			<figure>
+				<a href="images/figures/charge-starved-reconnection.webp"><img src="images/figures/charge-starved-reconnection.webp" loading="lazy" alt="Reconnection in a PIC simulation compared with resistive MHD using charge-starved resistivity"></a>
+				<figcaption>A PIC simulation (left) and resistive MHD with charge-starved resistivity (right) produce the same fast reconnection, density depletion and current sheet structure.</figcaption>
+			</figure>
+			<figure>
+				<a href="images/figures/black-hole-reconnection.webp"><img src="images/figures/black-hole-reconnection.webp" loading="lazy" alt="Reconnection in a black hole magnetosphere with charge-starved and uniform resistivity"></a>
+				<figcaption>In a black hole magnetosphere, charge-starved resistivity (top) gives a reconnection rate of about 0.1, compared with about 0.02 for uniform resistivity (bottom).</figcaption>
+			</figure>
 		</section>
 
 		<!-- Contact -->
