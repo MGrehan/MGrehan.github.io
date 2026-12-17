@@ -149,6 +149,15 @@ figure img {
 	height: auto;
 	border-radius: 4px;
 }
+/* Several images in one figure, side by side at equal height.
+   On each image's link set --w to that image's width / height. */
+.figrow {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+}
+.figrow > * { flex: var(--w) 1 0; min-width: 0; }
+
 figcaption {
 	margin-top: 8px;
 	color: var(--muted);
@@ -174,6 +183,7 @@ footer p { margin: 0; }
 	.tabs { gap: 20px; margin-top: 28px; }
 	.split { grid-template-columns: 1fr; gap: 16px; }
 	.pair { grid-template-columns: 1fr; gap: 16px; }
+	.figrow { flex-direction: column; }
 	dl { grid-template-columns: 1fr; gap: 2px; }
 	dd { margin-bottom: 12px; }
 }
