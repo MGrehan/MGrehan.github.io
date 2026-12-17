@@ -21,7 +21,7 @@ body {
 }
 
 main {
-	max-width: 760px;
+	max-width: clamp(760px, 66vw, 1300px);
 	margin: 0 auto;
 	padding: 56px 24px 40px;
 }
