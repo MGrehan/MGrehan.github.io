@@ -86,6 +86,28 @@ dl {
 dt { font-weight: 600; }
 dd { margin: 0; }
 
+h3 {
+	margin: 32px 0 10px;
+	font-size: 1.05rem;
+	font-weight: 600;
+}
+
+/* Figures: click to open full size */
+figure { margin: 24px 0; }
+figure a { display: block; }
+figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 4px;
+}
+figcaption {
+	margin-top: 8px;
+	color: var(--muted);
+	font-size: 0.88rem;
+	line-height: 1.5;
+}
+
 footer {
 	margin-top: 56px;
 	padding-top: 16px;
