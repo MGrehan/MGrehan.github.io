@@ -75,6 +75,45 @@ section { margin-top: 48px; }
 	list-style: none;
 }
 
+/* Tabs */
+.tabs {
+	display: flex;
+	gap: 28px;
+	margin-top: 40px;
+	border-bottom: 1px solid var(--line);
+}
+
+.tabs a {
+	padding: 8px 0 10px;
+	margin-bottom: -1px;          /* sits on top of the grey line */
+	color: var(--muted);
+	font-size: 1.1rem;
+	font-weight: 600;
+	text-decoration: none;
+	border-bottom: 2px solid transparent;
+}
+
+.tabs a:hover { color: var(--text); }
+
+.tabs a.active {
+	color: var(--text);
+	border-bottom-color: var(--link);
+}
+
+.panel > section:first-child { margin-top: 36px; }
+
+/* Two columns: text left, photo right (stacks on phones) */
+.split {
+	display: grid;
+	grid-template-columns: 3fr 2fr;
+	gap: 32px;
+	align-items: start;
+}
+
+.split > figure { margin: 0; }
+.split img { max-width: 500px; }   /* the photo's own width, so it isn't stretched */
+.split > div > p:first-child { margin-top: 0; }
+
 /* Label / value lists */
 dl {
 	display: grid;
@@ -123,10 +162,14 @@ footer p { margin: 0; }
 	main { padding-top: 36px; }
 	.intro { flex-direction: column; align-items: flex-start; gap: 18px; }
 	.photo { width: 120px; height: 120px; }
+	.tabs { gap: 20px; margin-top: 28px; }
+	.split { grid-template-columns: 1fr; gap: 16px; }
 	dl { grid-template-columns: 1fr; gap: 2px; }
 	dd { margin-bottom: 12px; }
 }
 
 @media print {
 	a { color: inherit; }
+	.tabs { display: none; }
+	.panel[hidden] { display: block; }   /* print every tab */
 }
