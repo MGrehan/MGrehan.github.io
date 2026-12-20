@@ -29,6 +29,8 @@
 		<!-- Tabs: each button shows the panel with the matching id -->
 		<nav class="tabs" role="tablist" aria-label="Sections">
 			<a href="#research" role="tab" data-tab="research">Research</a>
+			<a href="#publications" role="tab" data-tab="publications">Publications</a>
+			<a href="#talks" role="tab" data-tab="talks">Talks</a>
 			<a href="#outreach" role="tab" data-tab="outreach">Outreach</a>
 			<a href="#personal" role="tab" data-tab="personal">Personal</a>
 		</nav>
@@ -42,17 +44,10 @@
 			<dl>
 				<dt>Education</dt>
 				<dd>PhD Candidate, University of Toronto<br>MSc, University of Toronto<br>BSc, University of Winnipeg</dd>
-				<dt>Research areas</dt>
+				<dt>Research interests</dt>
 				<dd>
 					High-energy astrophysics, plasma physics, neutron star and black hole magnetospheres.<br>
-					Relativistic magnetic reconnection, particle acceleration, turbulence, wave propagation, shock formation and nonlinear wave interactions.
-				</dd>
-				<dt>Methods</dt>
-				<dd>
-					Numerical methods, with a focus on general relativistic magnetohydrodynamics (ideal, resistive and radiative) and kinetic simulations.
-				</dd>
-				<dt>Applications</dt>
-				<dd>
+					Numerical methods, with a focus on general relativistic magnetohydrodynamics (ideal, resistive and radiative) and kinetic simulations.<br>
 					Fast radio bursts, magnetar giant flares and X-ray bursts, radio magnetars, pulsar radio emission, and pulsar wind nebulae.
 				</dd>
 			</dl>
@@ -92,6 +87,10 @@
 				<figcaption>Interacting Alfvén waves (middle left) convert into an outgoing fast magnetosonic wave (top left) that steepens into a monster shock, seen as a spike in Lorentz factor (top right) and hot plasma (middle right). The bottom row shows profiles along the equator: the wave's electromagnetic fields (left) and the radial four-velocity jumping at the shock (right). Green lines mark field lines anchored at the edge of the magnetic twist.</figcaption>
 			</figure>
 
+			<h4>Related papers</h4>
+			<!-- Filled in from ref.bib by bib.js: list the BibTeX keys to show (your own papers appear first) -->
+			<ul class="pubs compact" data-bib-keys="2026ApJ..1005..158G, 2023ApJ...959...34B, 2025PhRvL.134c5201V, 2025PhRvL.135z5201B, 2026arXiv260610189B, 2026arXiv261005386V"></ul>
+
 			<h3>Local: fast magnetic reconnection</h3>
 			<p>
 				Magnetic reconnection converts magnetic energy into particle acceleration, heating and radiation in many of the Universe's most energetic environments. A long-standing problem for global models is that resistive MHD gives reconnection rates of about 0.01, ten times slower than the rate of about 0.1 seen in collisionless PIC simulations. With collaborators, I developed a subgrid model that closes this gap by building in <em>charge starvation</em>: in thin relativistic current sheets the plasma becomes too sparse to carry the current easily, which raises the effective resistivity. Expressed through local MHD quantities, the model reproduces the fast reconnection rate and current sheet structure seen in PIC simulations, and it carries over to global general relativistic MHD simulations of black hole magnetospheres. I have also compared how magnetic fields diffuse and reconnect across common physical models, from ideal and resistive MHD to force-free electrodynamics.
@@ -106,10 +105,88 @@
 					<a href="images/figures/black-hole-snapshot.webp" style="--w: 2.415"><img src="images/figures/black-hole-snapshot.webp" loading="lazy" alt="Black hole magnetosphere with charge-starved resistivity: radial magnetic field with field lines, and a zoom on the current sheet showing plasmoids"></a>
 					<a href="images/figures/black-hole-flux.webp" style="--w: 1.07"><img src="images/figures/black-hole-flux.webp" loading="lazy" alt="Magnetic flux decay over time for uniform and charge-starved resistivity, with reconnection rates of about 0.02 and 0.1"></a>
 				</div>
-				<figcaption>Reconnection in a black hole magnetosphere with charge-starved resistivity. Left: the radial magnetic field and field lines, with a zoom on the boxed current sheet showing plasma temperature (top) and resistivity (bottom), which switches on only where the sheet becomes charge starved. Right: magnetic flux through the black hole horizon over time. Charge-starved (non-uniform) resistivity reconnects at a rate of about 0.1, compared with about 0.02 for uniform resistivity.</figcaption>
+				<figcaption>Reconnection in a black hole magnetosphere with charge-starved resistivity. Left: the radial magnetic field and field lines, with a zoom on the boxed current sheet showing plasma pressure (top) and resistivity (bottom), which switches on only where the sheet becomes charge starved. Right: magnetic flux through the sheet over time. Charge-starved (non-uniform) resistivity reconnects at a rate of about 0.1, compared with about 0.02 for uniform resistivity.</figcaption>
 			</figure>
+
+			<h4>Related papers</h4>
+			<!-- Filled in from ref.bib by bib.js: list the BibTeX keys to show (your own papers appear first) -->
+			<ul class="pubs compact" data-bib-keys="2026arXiv260102460R, 2025PhRvD.112f3046G, 2026arXiv261022653G, 2026arXiv261128035S"></ul>
 		</section>
 
+		</div>
+
+		<!-- ===== Publications tab ===== -->
+		<div class="panel" id="publications" role="tabpanel">
+			<section>
+				<h2>Publications</h2>
+				<!-- Both lists below are filled in from ref.bib by bib.js: add a paper there, not here -->
+				<p class="note">Full list on <a href="https://inspirehep.net/authors/1947312">INSPIRE</a>. <sup>*</sup>Alphabetical author order, as is standard in high-energy theory.</p>
+
+				<h3>Preprints</h3>
+				<ul class="pubs" data-bib-mine="preprints"></ul>
+
+				<h3>Refereed publications</h3>
+				<ul class="pubs" data-bib-mine="published"></ul>
+			</section>
+		</div>
+
+		<!-- ===== Talks tab ===== -->
+		<div class="panel" id="talks" role="tabpanel">
+			<section>
+				<h2>Talks</h2>
+
+				<h3>2026</h3>
+				<ul class="pubs">
+						<li>
+							<span class="pub-title">Test Particle Acceleration in GRMHD: Current Results and Future Prospects</span>
+							<span class="pub-venue"><span class="tag">Invited</span> Simons Collaboration on Extreme Electrodynamics of Compact Sources, Fall Meeting</span>
+						</li>
+						<li>
+							<span class="pub-title">Sparking Dynamic, Relativistic Magnetic Reconnection in a Twisted Flux Tube</span>
+							<span class="pub-venue"><span class="tag">Invited</span> Simons Collaboration on Extreme Electrodynamics of Compact Sources, Fall Meeting</span>
+						</li>
+						<li>
+							<span class="pub-title">Modeling Magnetic Dissipation in Magnetized Magnetospheres</span>
+							<span class="pub-venue"><span class="tag">Invited</span> Princeton Astroplasmas Group Meeting</span>
+						</li>
+						<li>
+							<span class="pub-title">Global Magnetohydrodynamic Simulations of Monster Shocks in Neutron Star Magnetospheres</span>
+							<span class="pub-venue"><span class="tag">Invited</span> Simons Collaboration on Extreme Electrodynamics of Compact Sources, Annual Meeting satellite meeting</span>
+						</li>
+				</ul>
+
+				<h3>2025</h3>
+				<ul class="pubs">
+						<li>
+							<span class="pub-title">Modeling Magnetic Dissipation in Magnetar Magnetospheres</span>
+							<span class="pub-venue"><span class="tag">Invited</span> KIPAC Tea Talk, Stanford University</span>
+						</li>
+						<li>
+							<span class="pub-title">Modeling Magnetic Dissipation in Magnetar Magnetospheres</span>
+							<span class="pub-venue"><span class="tag">Contributed</span> Frontiers of Relativistic Plasma Physics in Astrophysics and Laboratory Experiments, KITP</span>
+						</li>
+						<li>
+							<span class="pub-title">Magnetic Diffusion and Reconnection: A Comparison Between Physical Models</span>
+							<span class="pub-venue"><span class="tag">Contributed</span> Magnetic Fields around Compact Objects, Perimeter Institute for Theoretical Physics</span>
+						</li>
+				</ul>
+
+				<h3>Posters</h3>
+				<ul class="pubs">
+						<li>
+							<span class="pub-title">Global Magnetohydrodynamic Simulations of Monster Shocks in Neutron Star Magnetospheres</span>
+							<span class="pub-venue"><span class="tag">2026</span> Shanghai International Symposium on Relativistic Astrophysics</span>
+						</li>
+						<li>
+							<span class="pub-title">Global Magnetohydrodynamic Simulations of Monster Shocks in Neutron Star Magnetospheres</span>
+							<span class="pub-venue"><span class="tag">2026</span> Simons Collaboration on Extreme Electrodynamics of Compact Sources, Fall Meeting</span>
+						</li>
+						<li>
+							<span class="pub-title">Magnetic Diffusion and Reconnection: A Comparison Between Physical Models</span>
+							<span class="pub-venue"><span class="tag">2025</span> École de Physique des Houches, <em>Feeling the Pull and the Pulse of Relativistic Magnetospheres</em></span>
+						</li>
+				</ul>
+			</section>
 		</div>
 
 		<!-- ===== Outreach tab ===== -->
@@ -120,10 +197,10 @@
 				<div class="split">
 					<div>
 						<p>
-							I was the first in my family to attend university, and later graduate school, and I grew up in a rural community. I know how distant a career in science can seem from there, so much of my outreach focuses on making a pathway to post secondary education more visible.
+							I was the first in my family to attend university, and later graduate school, and I grew up in a rural community. I know how distant a career in science can seem from there, so much of my outreach focuses on making a path to post secondary education more visible.
 						</p>
 						<p>
-							I recently returned to Anola School, where I attended kindergarten through grade 8, to talk with grade 5–8 students about post-secondary education and the opportunities available to them. I also explained what an astrophysicist actually does day to day, and how I got here.
+							I recently returned to Anola School, where I attended kindergarten through grade 8, to talk with grade 5–8 students about post-secondary education and the opportunities it opens up. I also explained what an astrophysicist actually does day to day, and how I got here.
 						</p>
 						<p>
 							I have volunteered with Let's Talk Science at their Physics Day at the University of Toronto, discussing my research and theoretical astrophysics with high school students. For the past two summers, I have also been a teaching assistant for the Cambridge Centre for International Research, running tutorials for high school students in plasma physics, general relativity and electrodynamics.
@@ -148,9 +225,6 @@
 				<div class="split">
 					<div>
 						<p>
-							I was born and raised in Anola, a small town east of Winnipeg, Manitoba, with a population of approximately 200 people.
-						</p>
-						<p>
 							Outside of work, I spend a lot of my time reading fantasy novels, and watching hockey. I'm a big Oilers and Canadiens fan, though living in Toronto means I'm also obligated to cheer for the Leafs and suffer immensely. 
 						</p>
 						<p>
@@ -173,7 +247,7 @@
 				<!-- Two photos side by side; stacked on phones -->
 				<div class="pair">
 					<figure>
-						<img src="images/trip-gros-morne.webp" width="540" height="540" loading="lazy" alt="Michael and Kiera holding their two dogs on a boardwalk in Gros Morne National Park">
+						<img src="images/trip-gros-morne.webp" width="900" height="900" loading="lazy" alt="Michael and Kiera holding their two dogs on a boardwalk in Gros Morne National Park">
 						<figcaption>Gros Morne National Park, Newfoundland.</figcaption>
 					</figure>
 					<figure>
@@ -214,5 +288,6 @@
 			show(location.hash.slice(1));
 		})();
 	</script>
+	<script src="bib.js" defer></script>
 </body>
 </html>
