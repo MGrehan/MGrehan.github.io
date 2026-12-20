@@ -260,6 +260,8 @@
 
 		<footer>
 			<p>&copy; Michael P. Grehan</p>
+			<!-- The date is updated automatically from the latest GitHub commit; the text here is the fallback -->
+			<p>Last updated: <time id="last-updated" datetime="2026-12-20">December 20, 2026</time></p>
 		</footer>
 
 	</main>
@@ -289,5 +291,16 @@
 		})();
 	</script>
 	<script src="bib.js" defer></script>
+	<script>
+		// "Last updated" = date of the latest commit to this site's repository (falls back to the date written in the footer)
+		fetch('https://api.github.com/repos/MGrehan/MGrehan.github.io/commits?per_page=1')
+			.then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+			.then(function (c) {
+				var d = new Date(c[0].commit.committer.date), el = document.getElementById('last-updated');
+				el.setAttribute('datetime', d.toISOString().slice(0, 10));
+				el.textContent = d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+			})
+			.catch(function () {});
+	</script>
 </body>
 </html>
