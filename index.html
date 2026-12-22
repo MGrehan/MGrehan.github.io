@@ -8,32 +8,42 @@
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
+	<!-- Masthead: video background; scrolls up until only the tab row is left, which stays pinned -->
+	<div class="masthead">
+		<video class="masthead-bg" autoplay muted loop playsinline preload="auto" poster="images/header-poster.jpg" aria-hidden="true">
+			<source src="images/header-loop.mp4" type="video/mp4">
+		</video>
+		<div class="masthead-inner">
+			<!-- Header: photo, name, position, quick links -->
+			<header class="intro">
+				<img class="photo" src="images/profile-480.jpg" width="160" height="160" alt="Photo of Michael P. Grehan">
+				<div>
+					<h1>Michael P. Grehan</h1>
+					<p class="role">PhD Candidate, University of Toronto / Canadian Institute for Theoretical Astrophysics</p>
+					<ul class="links">
+						<li><a href="images/CV.pdf">CV</a></li>
+						<li><a href="https://inspirehep.net/authors/1947312">Publications</a></li>
+						<li><a href="mailto:michael.grehan@mail.utoronto.ca">Email</a></li>
+						<li><a href="https://github.com/MGrehan">GitHub</a></li>
+						<li><a href="https://x.com/MichaelPGrehan">X / Twitter</a></li>
+					</ul>
+				</div>
+			</header>
+
+			<!-- Tabs: each button shows the panel with the matching id -->
+			<nav class="tabs" role="tablist" aria-label="Sections">
+				<a href="#research" role="tab" data-tab="research">Research</a>
+				<a href="#publications" role="tab" data-tab="publications">Publications</a>
+				<a href="#talks" role="tab" data-tab="talks">Talks</a>
+				<a href="#outreach" role="tab" data-tab="outreach">Outreach</a>
+				<a href="#personal" role="tab" data-tab="personal">Personal</a>
+				<span class="mini-name" aria-hidden="true">Michael P. Grehan</span>
+			</nav>
+		</div>
+	</div>
+
 	<main>
 
-		<!-- Header: photo, name, position, quick links -->
-		<header class="intro">
-			<img class="photo" src="images/profile-480.jpg" width="160" height="160" alt="Photo of Michael P. Grehan">
-			<div>
-				<h1>Michael P. Grehan</h1>
-				<p class="role">PhD Candidate, University of Toronto / Canadian Institute for Theoretical Astrophysics</p>
-				<ul class="links">
-					<li><a href="images/CV.pdf">CV</a></li>
-					<li><a href="https://inspirehep.net/authors/1947312">Publications</a></li>
-					<li><a href="mailto:michael.grehan@mail.utoronto.ca">Email</a></li>
-					<li><a href="https://github.com/MGrehan">GitHub</a></li>
-					<li><a href="https://x.com/MichaelPGrehan">X / Twitter</a></li>
-				</ul>
-			</div>
-		</header>
-
-		<!-- Tabs: each button shows the panel with the matching id -->
-		<nav class="tabs" role="tablist" aria-label="Sections">
-			<a href="#research" role="tab" data-tab="research">Research</a>
-			<a href="#publications" role="tab" data-tab="publications">Publications</a>
-			<a href="#talks" role="tab" data-tab="talks">Talks</a>
-			<a href="#outreach" role="tab" data-tab="outreach">Outreach</a>
-			<a href="#personal" role="tab" data-tab="personal">Personal</a>
-		</nav>
 
 		<!-- ===== Research tab ===== -->
 		<div class="panel" id="research" role="tabpanel">
@@ -110,7 +120,7 @@
 
 			<h4>Related papers</h4>
 			<!-- Filled in from ref.bib by bib.js: list the BibTeX keys to show (your own papers appear first) -->
-			<ul class="pubs compact" data-bib-keys="2026arXiv260102460R, 2025PhRvD.112f3046G, 2026arXiv261022653G, 2026arXiv261128035S, 2025ApJ...978L..45M"></ul>
+			<ul class="pubs compact" data-bib-keys="2026arXiv260102460R, 2025PhRvD.112f3046G, 2026arXiv261022653G, 2026arXiv261128035S"></ul>
 		</section>
 
 		</div>
@@ -288,6 +298,25 @@
 			});
 			window.addEventListener('popstate', function () { show(location.hash.slice(1)); });
 			show(location.hash.slice(1));
+		})();
+	</script>
+	<script>
+		// Masthead: keep only the tab row pinned while scrolling; show the small name once pinned
+		(function () {
+			var m = document.querySelector('.masthead'), tabs = m.querySelector('.tabs'), v = m.querySelector('video');
+			function size() { m.style.setProperty('--pin', -(m.offsetHeight - tabs.offsetHeight) + 'px'); }
+			function pinned() { m.classList.toggle('pinned', m.getBoundingClientRect().top < -1); }
+			size(); pinned();
+			addEventListener('resize', size);
+			addEventListener('scroll', pinned, { passive: true });
+			// after switching tabs, jump back to the top of the content if we were further down
+			tabs.addEventListener('click', function (e) {
+				if (!e.target.closest('a')) return;
+				var top = m.offsetHeight - tabs.offsetHeight;
+				if (scrollY > top) scrollTo(0, top);
+			});
+			// respect "reduce motion": show the still image instead of the movie
+			if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
 		})();
 	</script>
 	<script src="bib.js" defer></script>
