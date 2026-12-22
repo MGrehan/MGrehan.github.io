@@ -23,7 +23,7 @@ body {
 main {
 	max-width: clamp(760px, 66vw, 1300px);
 	margin: 0 auto;
-	padding: 56px 24px 40px;
+	padding: 8px 24px 40px;
 }
 
 a { color: var(--link); text-underline-offset: 2px; }
@@ -45,6 +45,48 @@ h2 {
 }
 
 section { margin-top: 48px; }
+
+/* Masthead: full-width video behind the header; sticks so that only the tab row stays on screen */
+.masthead {
+	position: sticky;
+	top: var(--pin, -200px);
+	z-index: 10;
+	overflow: hidden;
+	background: var(--bg);
+	isolation: isolate;
+}
+.masthead-bg {
+	position: absolute; inset: 0;
+	z-index: -2;
+	width: 100%; height: 100%;
+	object-fit: cover;
+}
+.masthead::after {                       /* darken the movie so the text stays readable */
+	content: "";
+	position: absolute; inset: 0;
+	z-index: -1;
+	background: linear-gradient(to bottom, rgba(22,24,27,0.3), rgba(22,24,27,0.45) 70%, rgba(22,24,27,0.6));
+}
+.masthead-inner {
+	max-width: clamp(760px, 66vw, 1300px);
+	margin: 0 auto;
+	padding: 48px 24px 0;
+}
+.masthead h1, .masthead .role { text-shadow: 0 1px 8px rgba(0,0,0,0.6); }
+.masthead .role { color: #c9cdd3; }
+.masthead .tabs { position: relative; border-bottom: 0; }
+.masthead .tabs a { color: #c9cdd3; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+.masthead .tabs a:hover, .masthead .tabs a.active { color: #fff; }
+.mini-name {                            /* appears in the pinned strip */
+	margin-left: auto;
+	align-self: center;
+	color: #fff;
+	font-weight: 600;
+	opacity: 0;
+	transition: opacity 0.2s;
+	pointer-events: none;
+}
+.masthead.pinned .mini-name { opacity: 1; }
 
 /* Header */
 .intro {
@@ -224,7 +266,13 @@ footer p { margin: 0; }
 
 /* Small screens */
 @media (max-width: 600px) {
-	main { padding-top: 36px; }
+	main { padding-top: 4px; }
+	.masthead-inner { padding: 32px 16px 0; }
+	.mini-name { display: none; }
+	/* one row of tabs that scrolls sideways, so the pinned strip stays short */
+	.masthead .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 0 20px; }
+	.masthead .tabs::-webkit-scrollbar { display: none; }
+	.masthead .tabs a { flex: none; }
 	.intro { flex-direction: column; align-items: flex-start; gap: 18px; }
 	.photo { width: 120px; height: 120px; }
 	.tabs { gap: 0 18px; margin-top: 28px; }
