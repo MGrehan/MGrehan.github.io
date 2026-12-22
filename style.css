@@ -77,16 +77,13 @@ section { margin-top: 48px; }
 .masthead .tabs { position: relative; border-bottom: 0; }
 .masthead .tabs a { color: #c9cdd3; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
 .masthead .tabs a:hover, .masthead .tabs a.active { color: #fff; }
-.mini-name {                            /* appears in the pinned strip */
+.mini-name {                            /* small name at the right of the tab row, always shown */
 	margin-left: auto;
 	align-self: center;
 	color: #fff;
 	font-weight: 600;
-	opacity: 0;
-	transition: opacity 0.2s;
 	pointer-events: none;
 }
-.masthead.pinned .mini-name { opacity: 1; }
 
 /* Header */
 .intro {
